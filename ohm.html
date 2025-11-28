@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulación Ley de Ohm y Potencia</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 30px;
+        max-width: 600px;
+        margin: auto;
+    }
+    h2 {
+        text-align: center;
+    }
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        background: #007bff;
+        color: white;
+        border: none;
+    }
+    .resultado {
+        background: #e9ffe8;
+        padding: 10px;
+        margin-top: 15px;
+        border-left: 4px solid #2ecc71;
+    }
+</style>
+</head>
+<body>
+
+<h2>Simulación de Ley de Ohm y Potencia</h2>
+
+<div class="card">
+    <label>Variable que NO ingresarás:</label>
+    <select id="faltante">
+        <option value="V">Voltaje (V)</option>
+        <option value="I">Corriente (I)</option>
+        <option value="R">Resistencia (R)</option>
+    </select>
+
+    <label>Valor 1:</label>
+    <input type="number" id="val1" step="any">
+
+    <label>Valor 2:</label>
+    <input type="number" id="val2" step="any">
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultados" class="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+    let faltante = document.getElementById("faltante").value;
+    let v1 = parseFloat(document.getElementById("val1").value);
+    let v2 = parseFloat(document.getElementById("val2").value);
+    let V, I, R, P;
+
+    if (faltante === "V") {
+        I = v1;
+        R = v2;
+        V = I * R;
+    } else if (faltante === "I") {
+        V = v1;
+        R = v2;
+        I = V / R;
+    } else if (faltante === "R") {
+        V = v1;
+        I = v2;
+        R = V / I;
+    }
+
+    P = V * I;
+
+    document.getElementById("resultados").innerHTML =
+        `<b>Voltaje (V):</b> ${V.toFixed(2)} V<br>
+         <b>Corriente (I):</b> ${I.toFixed(2)} A<br>
+         <b>Resistencia (R):</b> ${R.toFixed(2)} Ω<br>
+         <b>Potencia (P):</b> ${P.toFixed(2)} W`;
+}
+</script>
+
+</body>
+</html>
